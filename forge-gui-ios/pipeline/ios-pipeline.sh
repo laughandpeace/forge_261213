@@ -608,7 +608,7 @@ ipa() {
     prep_build
     echo "=== robovm:create-ipa (unsigned) ==="
     (cd "$ROOT/forge-gui-ios" && mvn robovm:create-ipa --settings "$SETTINGS" \
-        -Dmaven.repo.local="$CLONE" -DskipTests \
+        -Dmaven.repo.local="$CLONE" -DskipTests -Dmaven.main.skip=true \
         -Drobovm.iosSkipSigning=true 2>&1 | tail -12)
     IPA=$(ls "$ROOT"/forge-gui-ios/target/robovm/*.ipa 2>/dev/null | head -1)
     [ -n "$IPA" ] || { echo "IPA MISSING - build failed"; exit 1; }
